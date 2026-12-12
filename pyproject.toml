@@ -26,7 +26,7 @@ test = ["pytest"]
 # (not a package dependency: it would be a cycle).
 dev = [
     "pytest",
-    "pypddl>=1.15.0,<1.16",
+    "pypddl>=1.17.0,<1.18",
     "pyright==1.1.411",
     "pylint==4.0.9",
 ]

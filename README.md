@@ -158,7 +158,7 @@ Before opening a pull request, run the same checks the CI and the data
 release gate run:
 
 ```sh
-pip install 'pypddl>=1.15.0,<1.16' -e .
+pip install 'pypddl>=1.17.0,<1.18' -e .
 python -m pypddl_datasets.validation --root data --strict   # layout + PDDL content, same as the CI gate
 pytest tests                                                # suite definitions stay consistent
 ```

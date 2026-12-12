@@ -27,30 +27,25 @@ class SearchBudgetExceeded(RuntimeError):
     """The search expanded more states than allowed."""
 
 
-def _variant(node: Any) -> Any:
-    # pypddl >= 1.1 hands out the alternative a variant holds directly; 1.0 wrapped it (get_variant()).
-    return node.get_variant() if hasattr(node, "get_variant") else node
-
-
 def _term(term: Any) -> str:
-    return _variant(term).get_name()
+    return term.name()
 
 
 def _atom(atom: Any) -> tuple[str, tuple[str, ...]]:
-    return atom.get_predicate().get_name(), tuple(_term(t) for t in atom.get_terms())
+    return atom.predicate().name(), tuple(_term(t) for t in atom.terms())
 
 
 def _literals(condition: Any) -> list[Literal]:
-    node = _variant(condition)
+    node = condition
     kind = type(node).__name__
     if kind == "ConditionAnd":
-        return [literal for sub in node.get_conditions() for literal in _literals(sub)]
+        return [literal for sub in node.conditions() for literal in _literals(sub)]
     if kind == "ConditionLiteral":
-        literal = node.get_literal()
-        predicate, args = _atom(literal.get_atom())
-        return [(literal.get_polarity(), predicate, args)]
+        literal = node.literal()
+        predicate, args = _atom(literal.atom())
+        return [(literal.polarity(), predicate, args)]
     if kind == "ConditionNot":
-        inner = _literals(node.get_condition())
+        inner = _literals(node.condition())
         if len(inner) != 1:
             raise NotImplementedError("negated conjunction")
         polarity, predicate, args = inner[0]
@@ -60,35 +55,35 @@ def _literals(condition: Any) -> list[Literal]:
 
 def _effects(effect: Any) -> tuple[list[Literal], list[tuple[str, Any]]]:
     """Literal effects and (function name, expression) increases."""
-    node = _variant(effect)
+    node = effect
     kind = type(node).__name__
     if kind == "EffectAnd":
         literals: list[Literal] = []
         increases: list[tuple[str, Any]] = []
-        for sub in node.get_effects():
+        for sub in node.effects():
             sub_literals, sub_increases = _effects(sub)
             literals.extend(sub_literals)
             increases.extend(sub_increases)
         return literals, increases
     if kind == "EffectLiteral":
-        literal = node.get_literal()
-        predicate, args = _atom(literal.get_atom())
-        return [(literal.get_polarity(), predicate, args)], []
+        literal = node.literal()
+        predicate, args = _atom(literal.atom())
+        return [(literal.polarity(), predicate, args)], []
     if kind == "EffectNumeric":
-        operation = node.get_operation() if hasattr(node, "get_operation") else node.get_operator()
+        operation = node.operation()
         if "Increase" not in str(operation):
             raise NotImplementedError(str(operation))
-        return [], [(node.get_function().get_function().get_name(), node.get_expression())]
+        return [], [(node.function().function().name(), node.expression())]
     raise NotImplementedError(kind)
 
 
 def _evaluate(expression: Any, binding: dict[str, str], values: dict[Atom, float]) -> float:
-    node = _variant(expression)
+    node = expression
     kind = type(node).__name__
     if kind == "FunctionExpressionNumber":
-        return float(node.get_value())
+        return float(node.value())
     if kind == "FunctionTerm":
-        key = (node.get_function().get_name(), *(binding.get(_term(t), _term(t)) for t in node.get_terms()))
+        key = (node.function().name(), *(binding.get(_term(t), _term(t)) for t in node.terms()))
         return values[key]
     raise NotImplementedError(kind)
 
@@ -109,8 +104,8 @@ class GroundTask:
     """A grounded task: dynamic atoms, ground actions and the goal."""
 
     def __init__(self, task: Any) -> None:
-        domain = task.get_domain()
-        bases = {t.get_name(): [b.get_name() for b in t.get_bases()] for t in domain.get_types()}
+        domain = task.domain()
+        bases = {t.name(): [b.name() for b in t.bases()] for t in domain.types()}
 
         def ancestors(name: str) -> set[str]:
             result, frontier = {name}, [name]
@@ -122,23 +117,23 @@ class GroundTask:
             return result
 
         self.objects: dict[str, set[str]] = {}
-        for obj in [*domain.get_constants(), *task.get_objects()]:
-            types = [t.get_name() for t in obj.get_types()] or ["object"]
-            self.objects[obj.get_name()] = set().union(*(ancestors(t) for t in types))
+        for obj in [*domain.constants(), *task.objects()]:
+            types = [t.name() for t in obj.types()] or ["object"]
+            self.objects[obj.name()] = set().union(*(ancestors(t) for t in types))
         self.init: set[Atom] = set()
-        for literal in task.get_initial_literals():
-            if literal.get_polarity():
-                predicate, args = _atom(literal.get_atom())
+        for literal in task.initial_literals():
+            if literal.polarity():
+                predicate, args = _atom(literal.atom())
                 self.init.add((predicate, *args))
         self.values: dict[Atom, float] = {}
-        for value in task.get_initial_function_values():
-            term = value.get_function()
-            key = (term.get_function().get_name(), *(_term(t) for t in term.get_terms()))
-            self.values[key] = float(_variant(value.get_value()).get_value())
-        self.unit_cost = task.get_metric() is None
-        actions = domain.get_actions()
-        self.dynamic = {predicate for action in actions for _, predicate, _ in _effects(action.get_effect())[0]}
-        self.goal = _literals(task.get_goal())
+        for value in task.initial_function_values():
+            term = value.function()
+            key = (term.function().name(), *(_term(t) for t in term.terms()))
+            self.values[key] = float(value.value().value())
+        self.unit_cost = task.metric() is None
+        actions = domain.actions()
+        self.dynamic = {predicate for action in actions for _, predicate, _ in _effects(action.effect())[0]}
+        self.goal = _literals(task.goal())
         self.actions = [ground for action in actions for ground in self._ground(action)]
 
     def _objects_of(self, types: list[str]) -> list[str]:
@@ -194,11 +189,11 @@ class GroundTask:
 
     def _ground(self, action: Any) -> list[GroundAction]:
         parameters = [
-            (p.get_variable().get_name(), [t.get_name() for t in p.get_types()]) for p in action.get_parameters()
+            (p.variable().name(), [t.name() for t in p.types()]) for p in action.parameters()
         ]
         candidates = {name: self._objects_of(types) for name, types in parameters}
-        preconditions = _literals(action.get_precondition())
-        literals, increases = _effects(action.get_effect())
+        preconditions = _literals(action.precondition())
+        literals, increases = _effects(action.effect())
         ground: list[GroundAction] = []
         for binding in self._bindings(preconditions):
             free = [name for name, _ in parameters if name not in binding]

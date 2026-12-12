@@ -43,7 +43,7 @@ jobs:
         with:
           python-version: "3.13"
       - name: Install pypddl and package
-        run: pip install 'pypddl>=1.15.0,<1.16' -e .
+        run: pip install 'pypddl>=1.17.0,<1.18' -e .
       - name: Materialize large files
         run: python -m pypddl_datasets.scripts.large_files unpack
       - name: Validate layout and PDDL content

@@ -18,15 +18,15 @@ def test_derived_goal_preserves_the_ipc_task(tmp_path: Path, capsys: pytest.Capt
     path = tmp_path / "problem.pddl"
     path.write_text(problem, encoding="utf-8")
     task = Parser(Path(generator.__file__).with_name("domain.pddl"), options).parse_task(path)
-    [axiom] = task.get_domain().get_axioms()
-    assert str(axiom.get_head()) == "(goal_satisfied)"
-    assert str(axiom.get_condition()) == str(original_task.get_goal())
-    assert str(task.get_goal()) == "(goal_satisfied)"
-    assert [str(action) for action in task.get_domain().get_actions()] == [
-        str(action) for action in original_task.get_domain().get_actions()
+    [axiom] = task.domain().axioms()
+    assert str(axiom.head()) == "(goal_satisfied)"
+    assert str(axiom.condition()) == str(original_task.goal())
+    assert str(task.goal()) == "(goal_satisfied)"
+    assert [str(action) for action in task.domain().actions()] == [
+        str(action) for action in original_task.domain().actions()
     ]
-    assert [str(fact) for fact in task.get_initial_literals()] == [
-        str(fact) for fact in original_task.get_initial_literals()
+    assert [str(fact) for fact in task.initial_literals()] == [
+        str(fact) for fact in original_task.initial_literals()
     ]
     assert generator.main(["-f", "10", "-p", "5", "-r", "2"]) == 0
     assert capsys.readouterr().out == problem

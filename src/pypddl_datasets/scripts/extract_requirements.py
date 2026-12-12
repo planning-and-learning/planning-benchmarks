@@ -49,7 +49,7 @@ def generate(data_root: Path) -> dict[str, Metadata]:
         """
         parser = Parser(task.domain_path, options)
         parsed = parser.parse_task(task.task_path)
-        return tokens(parser.domain().get_requirements()) | tokens(parsed.get_requirements())
+        return tokens(parser.domain().requirements()) | tokens(parsed.requirements())
 
     tasks: dict[str, dict[str, list[str]]] = {}
     domains: dict[str, list[str]] = {}
