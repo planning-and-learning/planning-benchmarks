@@ -22,7 +22,7 @@ SAMPLES_FILE = Path(__file__).with_name("generator_samples.json")
 SAMPLES = cast("dict[str, list[dict[str, Any]]]", json.loads(SAMPLES_FILE.read_text(encoding="utf-8")))
 PACKAGES = sorted(
     p.relative_to(GENERATORS).as_posix()
-    for p in [*GENERATORS.glob("classical/*/*"), *GENERATORS.glob("numeric/*/*")]
+    for p in [*GENERATORS.glob("classical/*/*"), *GENERATORS.glob("numeric/*/*"), *GENERATORS.glob("temporal/*/*")]
     if (p / "generator.py").is_file()
 )
 DOMAIN_NAME = re.compile(r"\(\s*define\s*\(\s*domain\s+([^\s()]+)", re.IGNORECASE)

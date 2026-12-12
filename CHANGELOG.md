@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- pypddl 1.17 (was 1.15): all data passes its strict mode unchanged and the requirements metadata is
+  unchanged; the tests and `extract_requirements` use its getters without the `get_` prefix.
+- Generators for the temporal IPC 2002-2014 domains in `generators/temporal/ipc/` (28 packages:
+  airport, crew_planning, depots, driverlog, elevators, floortile, map_analyzer, match_cellar,
+  model_train, openstacks, parking, pathways, pegsol, pipesworld_notankage, pipesworld_tankage,
+  road_traffic_accident_management, rovers, satellite, sokoban, storage, temporal_machine_shop,
+  tpp, transport, trucks, turn_and_open, umts, woodworking, zenotravel), covering every temporal
+  set with one domain file for all its tasks, including timed initial literals and PDDL 3
+  constraints; a test checks that no such set lacks a generator.
 - Three new families with the benchmarks of the International Planning Competitions, each with
   a `tests` collection of the smallest task of every domain:
   - `temporal/`: every temporal domain of IPC 2002, 2004, 2006, 2008, 2011 and 2014 (92 domains,

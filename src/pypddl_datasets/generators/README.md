@@ -5,6 +5,8 @@ A fully Python variant of [AI-planning/pddl-generators](https://github.com/AI-Pl
 Every generator exposes `make_problem(...)` and ships a fixed `domain.pddl`.
 Flashfill and classical Pathways are excluded because their domain changes per task.
 
+The temporal IPC 2002-2014 domains are in [`temporal/ipc`](temporal/ipc/README.md).
+
 ## Beluga 2025
 
 `classical.beluga2025.scalability_deterministic` generates fresh training tasks

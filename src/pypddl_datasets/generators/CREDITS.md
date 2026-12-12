@@ -155,8 +155,10 @@ the software or its performance.
 
 Covers childsnack (Copyright (c) 2013 Raquel Fuentetaja and Tomas de la Rosa),
 floortile (Copyright (c) 2013 Tomas de la Rosa), the visitall domain
-(Copyright (c) 2011 Nir Lipovetzky) and the goldminer domain (Copyright (c)
-2008 Alan Paul Fern):
+(Copyright (c) 2011 Nir Lipovetzky), the goldminer domain (Copyright (c)
+2008 Alan Paul Fern) and the parts of the temporal crew_planning, model_train
+and transport generators that follow IBM-Labs/generalized-temporal-planning-benchmark
+(Copyright (c) 2026 IBM Corp.):
 
 ```
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -246,3 +248,43 @@ the domain or task files carries a license notice.
 | tpp | Alfonso Gerevini, Alessandro Saetti (IPC 2006); IPC 2023 tasks by Enrico Scala, Miquel Ramirez | reconstruction | |
 | zenotravel | IPC 2002; "Author unknown" | port of `zenogenerator -n` | |
 | ztalloc_sum | Christian Muise | reconstruction | |
+
+## Temporal domains and generators
+
+Generators in `temporal/ipc/`, one per domain, covering every IPC 2002-2014 temporal set
+whose tasks share one domain file. The domain files are those of `data/temporal`
+(lowercased, comments kept). Wrappers import the `classical/ipc/` or `numeric/ipc/` generator
+named and credit its authors as there; reconstructions contain no upstream code.
+[IBM-Labs/generalized-temporal-planning-benchmark](https://github.com/IBM-Labs/generalized-temporal-planning-benchmark)
+was a reference for several domains.
+
+| domain | domain authors | generator | notes |
+|---|---|---|---|
+| airport | Sebastian Trueg, Astras airport simulator exports (IPC 2004) | reconstruction from the IPC 2004 tasks: synthetic airport maps (no published generator) | domain files copied from the IPC 2004 temporal track (lowercased, comments kept) |
+| crew_planning | Minh Do (IPC 2008; tasks reused in IPC 2011) | port of `crewplanning/output.ml` (pddl-generators), corrected after IBM-Labs/generalized-temporal-planning-benchmark `crew-planning/generator.py` | [MIT](#mit) (IBM benchmark); no notice in the domain or task files |
+| depots | Derek Long, Maria Fox (IPC 2002) | wrapper of classical/ipc/depots (`depots.cc`) + temporal fluents from `depots.cc`; not named | |
+| driverlog | Derek Long, Maria Fox (IPC 2002); IPC 2014 reuses the simple-time domain | wrapper of classical/ipc/driverlog (`dlgen`, `generator.cc`) + times from `dlog -t`; not named | |
+| elevators | author unknown (IPC 2008; strips file reused in IPC 2011) | wrapper of classical/ipc/elevators with the temporal/numeric output of `elevators/generate_pddl.c` (pddl-generators) | no license notice in the domain or task files |
+| floortile | Tomás de la Rosa (IPC 2011 temporal track, reused IPC 2014) | wrapper of classical/ipc/floortile (`floortile-generator.py`, Tomás de la Rosa) | [MIT](#mit) |
+| map_analyzer | Mauro Vallati (IPC 2014) | reconstruction from the IPC tasks, after pddl-generators citycar/generator.py | |
+| match_cellar | IPC 2011/2014 temporal Match Cellar (authors unknown) | reconstruction from the IPC tasks (no published generator) | |
+| model_train | not named in the domain or task files (IPC 2008) | reconstruction, layouts after IBM-Labs/generalized-temporal-planning-benchmark `model-train/generator.py` | [MIT](#mit) (IBM benchmark); no notice in the domain or task files |
+| openstacks | Patrik Haslum (IPC 2006 Openstacks Time/MetricTime; IPC 2008 temporal ADL and ADL numeric-fluents); 2006 instances from the 2005 Constraint Modelling Challenge (Barbara Smith, Ian Gent) | wrapper of classical/ipc/openstacks (pddl-generators openstacks/generator.py, after Ioannis Refanidis) + reconstruction from the IPC tasks | as classical/ipc/openstacks |
+| parking | IPC 2011 temporal track, reused IPC 2014; not named in the sources | wrapper of classical/ipc/parking (`parking-generator.pl`; not named) | |
+| pathways | Yannis Dimopoulos, Alfonso Gerevini, Alessandro Saetti (IPC 2006) | wrapper of numeric/ipc/pathwaysmetric (port of pddl-generators pathways/main.c) | as numeric/ipc/pathwaysmetric |
+| pegsol | IPC 2008 temporal track, reused IPC 2011; not named in the sources | wrapper of classical/ipc/pegsol (new generator; upstream converts the Solipeg 2.2 library, J Cade Roux, GPL-2.0-or-later, from which no puzzles are included) | |
+| pipesworld_notankage | Frederico Liporace, Jörg Hoffmann (IPC 2004) | reconstruction (wraps classical/ipc/pipesworld_notankage; deadlines reconstructed) | domain from the IPC 2004 temporal track, no license stated |
+| pipesworld_tankage | Frederico Liporace, Jörg Hoffmann (IPC 2004); constraints domain Patrik Haslum (IPC 2006) | reconstruction (wraps classical/ipc/pipesworld_tankage; constraints reconstructed) | domains from the IPC 2004/2006 temporal tracks, no license stated |
+| road_traffic_accident_management | IPC 2014 temporal RTAM (authors unknown) | reconstruction from the IPC tasks (no published generator) | |
+| rovers | IPC 2002 (Derek Long, Maria Fox); IPC 2006 reuse; not named in the sources | port of `rovgen -t` / `rovgen -s` (reuses `classical/ipc/rovers`) | |
+| satellite | Maria Fox, Derek Long (IPC 2002); time windows: IPC 2004 organizers (Jörg Hoffmann, Stefan Edelkamp et al.); IPC 2014 reuse | port of `satgen -t` / `-s` / `-c` (Derek Long, Maria Fox; reuses `classical/ipc/satellite`); IPC 2004 time-window additions reconstructed from the tasks | |
+| sokoban | IPC 2008 temporal track, reused IPC 2011 | wrapper of classical/ipc/sokoban (new generator; the IPC multiban/hexoban levels are hand-made, encoding of `build-problems.py`) | |
+| storage | Alfonso Gerevini and Alessandro Saetti (IPC 2006 Storage Time / TimeConstraints; reused at IPC 2011 and 2014) | wrapper of classical/ipc/storage (pddl-generators storage/main.cpp) + reconstruction of the TimeConstraints additions | as classical/ipc/storage |
+| temporal_machine_shop | Frederic Maris, Pierre Regnier (IPC 2011/2014) | reconstruction from the IPC tasks (no published generator) | |
+| tpp | Alfonso Gerevini and Alessandro Saetti (IPC 2006 TPP MetricTime / MetricTimeConstraints) | reconstruction from the IPC tasks; roads and depots from classical/ipc/tpp (pddl-generators tpp/tpp.c) | as classical/ipc/tpp |
+| transport | not named in the domain file (IPC 2008) | wrapper of classical/ipc/transport (`transport/{city,two-cities}-generator.py`, pddl-generators); hubs reconstruction after IBM-Labs/generalized-temporal-planning-benchmark `transport/generator.py` | [MIT](#mit) (IBM benchmark); no notice in the domain or task files |
+| trucks | Yannis Dimopoulos, Alfonso Gerevini and Alessandro Saetti (IPC 2006 Trucks Time / TimeConstraints / Time-TIL) | port of pddl-generators trucks/trucks.c temporal modes | as classical/ipc/trucks |
+| turn_and_open | IPC 2011/2014 temporal Turn and Open (authors unknown) | reconstruction from the IPC tasks (no published generator) | |
+| umts | Roman Englert, Stefan Edelkamp (IPC 2004) | reconstruction from the IPC 2004 tasks (no published generator) | domain files copied from the IPC 2004 temporal track (lowercased, comments kept) |
+| woodworking | IPC 2008 temporal track; not named in the sources | `woodworking/temporal/create_woodworking_instance.py`; not named | |
+| zenotravel | IPC 2002; not named in the sources | port of `zenogenerator.cc` complex mode (`ztravel -c`); simple time via classical/ipc/zenotravel | |

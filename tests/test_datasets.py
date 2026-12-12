@@ -164,8 +164,28 @@ def test_numeric_generator_uses_reference_domain_file(reference: Path) -> None:
     assert pddl((package / "domain.pddl").read_text(encoding="utf-8")) == pddl(domain.read_text(encoding="utf-8"))
 
 
+TEMPORAL = REPO_ROOT / "src/pypddl_datasets/generators/temporal/ipc"
+
+
+def _pddl(text: str) -> str:
+    """The PDDL of a file without comments, case or layout."""
+    return " ".join(re.sub(r";[^\n]*", "", text).lower().split())
+
+
+def test_temporal_generators_cover_every_single_domain_set() -> None:
+    # every temporal IPC set with one domain file for all its tasks has a generator shipping that file
+    ours = {_pddl(p.read_text(encoding="utf-8")) for p in TEMPORAL.glob("*/domain*.pddl")}
+    missing = [
+        f"{s.parent.name}/{s.name}"
+        for s in sorted((DATA_ROOT / "temporal").glob("ipc*/*"))
+        if len(domains := list(s.glob("*domain*.pddl"))) == 1
+        and _pddl(domains[0].read_text(encoding="utf-8")) not in ours
+    ]
+    assert not missing, missing
+
+
 def test_generator_domain_files_are_lowercase() -> None:
-    for path in [*GENERATORS.glob("*/*/domain*.pddl"), *NUMERIC.glob("*/domain*.pddl")]:
+    for path in [*GENERATORS.glob("*/*/domain*.pddl"), *NUMERIC.glob("*/domain*.pddl"), *TEMPORAL.glob("*/domain*.pddl")]:
         text = path.read_text(encoding="utf-8")
         assert text == lower_pddl(text), path
 

@@ -4503,5 +4503,1201 @@
    "seed": null,
    "target": 12347
   }
+ ],
+ "temporal/ipc/airport": [
+  {
+   "num_gates": 1,
+   "num_inbound": 1,
+   "num_landings": 4,
+   "num_outbound": 1,
+   "num_runways": 1,
+   "num_taxiways": 8,
+   "seed": 3,
+   "variant": "adl"
+  },
+  {
+   "num_gates": 2,
+   "num_inbound": 1,
+   "num_landings": 4,
+   "num_outbound": 2,
+   "num_runways": 1,
+   "num_taxiways": 10,
+   "seed": 5,
+   "variant": "time_windows"
+  },
+  {
+   "num_gates": 4,
+   "num_inbound": 1,
+   "num_landings": 3,
+   "num_outbound": 1,
+   "num_runways": 1,
+   "num_taxiways": 29,
+   "seed": 2,
+   "variant": "time_windows"
+  },
+  {
+   "num_gates": 4,
+   "num_inbound": 2,
+   "num_landings": 4,
+   "num_outbound": 2,
+   "num_runways": 1,
+   "num_taxiways": 29,
+   "seed": 3,
+   "variant": "adl"
+  },
+  {
+   "num_gates": 30,
+   "num_inbound": 3,
+   "num_landings": 4,
+   "num_outbound": 8,
+   "num_runways": 2,
+   "num_taxiways": 383,
+   "seed": 3,
+   "variant": "adl"
+  },
+  {
+   "num_gates": 30,
+   "num_inbound": 4,
+   "num_landings": 4,
+   "num_outbound": 11,
+   "num_runways": 2,
+   "num_taxiways": 383,
+   "seed": 1,
+   "variant": "adl"
+  }
+ ],
+ "temporal/ipc/crew_planning": [
+  {
+   "num_crew": 1,
+   "num_days": 1,
+   "seed": 0,
+   "utilization": 40
+  },
+  {
+   "num_crew": 1,
+   "num_days": 1,
+   "seed": 1,
+   "utilization": 40
+  },
+  {
+   "num_crew": 1,
+   "num_days": 1,
+   "seed": 2,
+   "utilization": 40
+  },
+  {
+   "num_crew": 1,
+   "num_days": 1,
+   "seed": 3,
+   "utilization": 40
+  },
+  {
+   "num_crew": 1,
+   "num_days": 1,
+   "seed": 4,
+   "utilization": 40
+  },
+  {
+   "num_crew": 1,
+   "num_days": 1,
+   "seed": 5,
+   "utilization": 40
+  }
+ ],
+ "temporal/ipc/depots": [
+  {
+   "max_weight": 1,
+   "num_crates": 4,
+   "num_depots": 1,
+   "num_distributors": 2,
+   "num_hoists": 3,
+   "num_pallets": 3,
+   "num_trucks": 2,
+   "seed": 5,
+   "variant": "time"
+  },
+  {
+   "max_weight": 100,
+   "num_crates": 6,
+   "num_depots": 1,
+   "num_distributors": 2,
+   "num_hoists": 3,
+   "num_pallets": 3,
+   "num_trucks": 2,
+   "seed": 1,
+   "variant": "simple_time"
+  },
+  {
+   "max_weight": 1,
+   "num_crates": 20,
+   "num_depots": 2,
+   "num_distributors": 3,
+   "num_hoists": 2,
+   "num_pallets": 2,
+   "num_trucks": 4,
+   "seed": 3,
+   "variant": "time"
+  },
+  {
+   "max_weight": 100,
+   "num_crates": 6,
+   "num_depots": 1,
+   "num_distributors": 2,
+   "num_hoists": 3,
+   "num_pallets": 3,
+   "num_trucks": 2,
+   "seed": 1,
+   "variant": "time"
+  },
+  {
+   "max_weight": 100,
+   "num_crates": 20,
+   "num_depots": 2,
+   "num_distributors": 3,
+   "num_hoists": 2,
+   "num_pallets": 2,
+   "num_trucks": 4,
+   "seed": 3,
+   "variant": "time"
+  }
+ ],
+ "temporal/ipc/driverlog": [
+  {
+   "distance": 100,
+   "num_drivers": 3,
+   "num_locations": 1,
+   "num_packages": 5,
+   "num_trucks": 2,
+   "seed": 1,
+   "variant": "time"
+  },
+  {
+   "distance": 100,
+   "num_drivers": 2,
+   "num_locations": 5,
+   "num_packages": 4,
+   "num_trucks": 2,
+   "seed": 1,
+   "variant": "simple_time"
+  },
+  {
+   "distance": 100,
+   "num_drivers": 2,
+   "num_locations": 5,
+   "num_packages": 4,
+   "num_trucks": 2,
+   "seed": 1,
+   "variant": "time"
+  },
+  {
+   "distance": 100,
+   "num_drivers": 3,
+   "num_locations": 3,
+   "num_packages": 5,
+   "num_trucks": 2,
+   "seed": 3,
+   "variant": "time"
+  },
+  {
+   "distance": 100,
+   "num_drivers": 2,
+   "num_locations": 4,
+   "num_packages": 3,
+   "num_trucks": 2,
+   "seed": 5,
+   "variant": "simple_time"
+  },
+  {
+   "distance": 100,
+   "num_drivers": 3,
+   "num_locations": 20,
+   "num_packages": 5,
+   "num_trucks": 2,
+   "seed": 20,
+   "variant": "time"
+  }
+ ],
+ "temporal/ipc/elevators": [
+  {
+   "area_size": 4,
+   "fast_capacity": 3,
+   "num_areas": 2,
+   "num_fast_elevators": 2,
+   "num_passengers": 6,
+   "num_slow_elevators": 1,
+   "seed": 3,
+   "slow_capacity": 2,
+   "variant": "strips"
+  },
+  {
+   "area_size": 4,
+   "fast_capacity": 3,
+   "num_areas": 2,
+   "num_fast_elevators": 2,
+   "num_passengers": 6,
+   "num_slow_elevators": 1,
+   "seed": 3,
+   "slow_capacity": 2,
+   "variant": "numeric"
+  },
+  {
+   "area_size": 4,
+   "fast_capacity": 3,
+   "num_areas": 2,
+   "num_fast_elevators": 2,
+   "num_passengers": 5,
+   "num_slow_elevators": 1,
+   "seed": 5,
+   "slow_capacity": 2,
+   "variant": "numeric"
+  },
+  {
+   "area_size": 8,
+   "fast_capacity": 3,
+   "num_areas": 2,
+   "num_fast_elevators": 2,
+   "num_passengers": 10,
+   "num_slow_elevators": 1,
+   "seed": 1,
+   "slow_capacity": 2,
+   "variant": "strips"
+  },
+  {
+   "area_size": 8,
+   "fast_capacity": 3,
+   "num_areas": 2,
+   "num_fast_elevators": 2,
+   "num_passengers": 10,
+   "num_slow_elevators": 1,
+   "seed": 1,
+   "slow_capacity": 2,
+   "variant": "numeric"
+  },
+  {
+   "area_size": 8,
+   "fast_capacity": 6,
+   "num_areas": 3,
+   "num_fast_elevators": 2,
+   "num_passengers": 39,
+   "num_slow_elevators": 1,
+   "seed": 2,
+   "slow_capacity": 4,
+   "variant": "strips"
+  }
+ ],
+ "temporal/ipc/floortile": [
+  {
+   "num_columns": 3,
+   "num_robots": 2,
+   "num_rows": 3,
+   "seed": 2
+  },
+  {
+   "num_columns": 4,
+   "num_robots": 3,
+   "num_rows": 4,
+   "seed": 2
+  },
+  {
+   "num_columns": 5,
+   "num_robots": 3,
+   "num_rows": 5,
+   "seed": 2
+  },
+  {
+   "num_columns": 4,
+   "num_robots": 2,
+   "num_rows": 4,
+   "seed": 5
+  },
+  {
+   "num_columns": 7,
+   "num_robots": 1,
+   "num_rows": 7,
+   "seed": 2
+  }
+ ],
+ "temporal/ipc/map_analyzer": [
+  {
+   "num_cars": 4,
+   "num_columns": 3,
+   "num_garages": 2,
+   "num_rows": 3,
+   "seed": 1
+  },
+  {
+   "num_cars": 4,
+   "num_columns": 3,
+   "num_garages": 2,
+   "num_rows": 3,
+   "seed": 4
+  },
+  {
+   "num_cars": 2,
+   "num_columns": 4,
+   "num_garages": 1,
+   "num_rows": 3,
+   "seed": 9
+  },
+  {
+   "num_cars": 5,
+   "num_columns": 5,
+   "num_garages": 3,
+   "num_rows": 5,
+   "seed": 4
+  }
+ ],
+ "temporal/ipc/match_cellar": [
+  {
+   "num_fuses": 10,
+   "num_matches": 5
+  },
+  {
+   "num_fuses": 16,
+   "num_matches": 8
+  },
+  {
+   "num_fuses": 20,
+   "num_matches": 10
+  },
+  {
+   "num_fuses": 22,
+   "num_matches": 11
+  },
+  {
+   "num_fuses": 24,
+   "num_matches": 12
+  },
+  {
+   "num_fuses": 28,
+   "num_matches": 14
+  }
+ ],
+ "temporal/ipc/model_train": [
+  {
+   "layout": "loop",
+   "num_tracks": 4,
+   "num_trains": 3,
+   "seed": 1
+  },
+  {
+   "layout": "crossover",
+   "num_tracks": 10,
+   "num_trains": 10,
+   "seed": 0
+  },
+  {
+   "layout": "loop",
+   "num_tracks": 8,
+   "num_trains": 5,
+   "seed": 3
+  },
+  {
+   "layout": "crossover",
+   "num_tracks": 10,
+   "num_trains": 10,
+   "seed": 1
+  },
+  {
+   "layout": "crossover",
+   "num_tracks": 10,
+   "num_trains": 10,
+   "seed": 2
+  },
+  {
+   "layout": "crossover",
+   "num_tracks": 10,
+   "num_trains": 10,
+   "seed": 3
+  }
+ ],
+ "temporal/ipc/openstacks": [
+  {
+   "density": 5,
+   "num_orders": 10,
+   "num_products": 10,
+   "num_stacks": 5,
+   "seed": 1,
+   "variant": "time"
+  },
+  {
+   "density": 30,
+   "num_orders": 6,
+   "num_products": 8,
+   "num_stacks": null,
+   "seed": 2,
+   "variant": "time"
+  },
+  {
+   "density": 30,
+   "num_orders": 6,
+   "num_products": 8,
+   "num_stacks": null,
+   "seed": 2,
+   "variant": "metric_time"
+  },
+  {
+   "density": 30,
+   "num_orders": 6,
+   "num_products": 8,
+   "num_stacks": null,
+   "seed": 2,
+   "variant": "adl"
+  },
+  {
+   "density": 30,
+   "num_orders": 6,
+   "num_products": 8,
+   "num_stacks": null,
+   "seed": 2,
+   "variant": "adl_numeric"
+  },
+  {
+   "density": 30,
+   "num_orders": 5,
+   "num_products": 6,
+   "num_stacks": null,
+   "seed": 5,
+   "variant": "metric_time"
+  }
+ ],
+ "temporal/ipc/parking": [
+  {
+   "num_cars": 11,
+   "num_curbs": 7,
+   "seed": 4
+  },
+  {
+   "num_cars": 13,
+   "num_curbs": 8,
+   "seed": 5
+  },
+  {
+   "num_cars": 10,
+   "num_curbs": 16,
+   "seed": 4
+  },
+  {
+   "num_cars": 22,
+   "num_curbs": 13,
+   "seed": 4
+  },
+  {
+   "num_cars": 15,
+   "num_curbs": 26,
+   "seed": 4
+  }
+ ],
+ "temporal/ipc/pathways": [
+  {
+   "min_reactions": 12,
+   "num_goals": 1,
+   "num_initial": 3,
+   "seed": 1
+  },
+  {
+   "min_reactions": 24,
+   "num_goals": 2,
+   "num_initial": 3,
+   "seed": 5
+  },
+  {
+   "min_reactions": 204,
+   "num_goals": 17,
+   "num_initial": 19,
+   "seed": 1
+  },
+  {
+   "min_reactions": 204,
+   "num_goals": 17,
+   "num_initial": 19,
+   "seed": 2
+  }
+ ],
+ "temporal/ipc/pegsol": [
+  {
+   "num_pegs": 1,
+   "seed": 3
+  },
+  {
+   "num_pegs": 5,
+   "seed": 3
+  },
+  {
+   "num_pegs": 9,
+   "seed": 5
+  },
+  {
+   "num_pegs": 18,
+   "seed": 3
+  },
+  {
+   "num_pegs": 32,
+   "seed": 3
+  }
+ ],
+ "temporal/ipc/pipesworld_notankage": [
+  {
+   "network": 1,
+   "num_batches": 6,
+   "num_goals": 2,
+   "seed": 2,
+   "variant": "time"
+  },
+  {
+   "network": 1,
+   "num_batches": 6,
+   "num_goals": 2,
+   "seed": 2,
+   "variant": "deadlines"
+  },
+  {
+   "network": 2,
+   "num_batches": 10,
+   "num_goals": 3,
+   "seed": 4,
+   "variant": "deadlines"
+  },
+  {
+   "network": 4,
+   "num_batches": 16,
+   "num_goals": 5,
+   "seed": 7,
+   "variant": "deadlines"
+  },
+  {
+   "network": 4,
+   "num_batches": 16,
+   "num_goals": 5,
+   "seed": 7,
+   "variant": "time"
+  },
+  {
+   "network": 5,
+   "num_batches": 22,
+   "num_goals": 4,
+   "seed": 2,
+   "variant": "time"
+  }
+ ],
+ "temporal/ipc/pipesworld_tankage": [
+  {
+   "network": 2,
+   "num_batches": 12,
+   "num_goals": 3,
+   "seed": 4,
+   "tankage": 30,
+   "variant": "time"
+  },
+  {
+   "network": 1,
+   "num_batches": 8,
+   "num_goals": 3,
+   "seed": 2,
+   "tankage": 50,
+   "variant": "constraints"
+  },
+  {
+   "network": 1,
+   "num_batches": 8,
+   "num_goals": 3,
+   "seed": 2,
+   "tankage": 50,
+   "variant": "time"
+  },
+  {
+   "network": 2,
+   "num_batches": 12,
+   "num_goals": 3,
+   "seed": 4,
+   "tankage": 50,
+   "variant": "constraints"
+  },
+  {
+   "network": 3,
+   "num_batches": 18,
+   "num_goals": 6,
+   "seed": 5,
+   "tankage": 50,
+   "variant": "constraints"
+  },
+  {
+   "network": 5,
+   "num_batches": 26,
+   "num_goals": 4,
+   "seed": 2,
+   "tankage": 50,
+   "variant": "time"
+  }
+ ],
+ "temporal/ipc/road_traffic_accident_management": [
+  {
+   "num_accidents": 2,
+   "num_ambulances": 1,
+   "num_cars": 3,
+   "num_fire_brigades": 1,
+   "num_police_cars": 1,
+   "num_tow_trucks": 1,
+   "num_victims": 5,
+   "seed": 1
+  },
+  {
+   "num_accidents": 2,
+   "num_ambulances": 1,
+   "num_cars": 2,
+   "num_fire_brigades": 1,
+   "num_police_cars": 2,
+   "num_tow_trucks": 1,
+   "num_victims": 3,
+   "seed": 3
+  },
+  {
+   "num_accidents": 4,
+   "num_ambulances": 4,
+   "num_cars": 28,
+   "num_fire_brigades": 3,
+   "num_police_cars": 5,
+   "num_tow_trucks": 7,
+   "num_victims": 30,
+   "seed": 1
+  },
+  {
+   "num_accidents": 5,
+   "num_ambulances": 1,
+   "num_cars": 30,
+   "num_fire_brigades": 1,
+   "num_police_cars": 1,
+   "num_tow_trucks": 3,
+   "num_victims": 40,
+   "seed": 2
+  }
+ ],
+ "temporal/ipc/rovers": [
+  {
+   "num_cameras": 2,
+   "num_goals": 3,
+   "num_objectives": 2,
+   "num_rovers": 2,
+   "num_waypoints": 6,
+   "seed": 5,
+   "variant": "simple_time"
+  },
+  {
+   "num_cameras": 3,
+   "num_goals": 5,
+   "num_objectives": 3,
+   "num_rovers": 3,
+   "num_waypoints": 8,
+   "seed": 1,
+   "variant": "time"
+  },
+  {
+   "num_cameras": 3,
+   "num_goals": 5,
+   "num_objectives": 3,
+   "num_rovers": 3,
+   "num_waypoints": 8,
+   "seed": 1,
+   "variant": "metric_time"
+  },
+  {
+   "num_cameras": 3,
+   "num_goals": 5,
+   "num_objectives": 3,
+   "num_rovers": 3,
+   "num_waypoints": 8,
+   "seed": 1,
+   "variant": "simple_time"
+  },
+  {
+   "num_cameras": 4,
+   "num_goals": 6,
+   "num_objectives": 4,
+   "num_rovers": 4,
+   "num_waypoints": 12,
+   "seed": 0,
+   "variant": "time"
+  },
+  {
+   "num_cameras": 4,
+   "num_goals": 6,
+   "num_objectives": 4,
+   "num_rovers": 4,
+   "num_waypoints": 12,
+   "seed": 0,
+   "variant": "metric_time"
+  }
+ ],
+ "temporal/ipc/satellite": [
+  {
+   "max_instruments": 3,
+   "num_modes": 3,
+   "num_observations": 6,
+   "num_satellites": 2,
+   "num_targets": 3,
+   "seed": 5,
+   "variant": "time_windows"
+  },
+  {
+   "max_instruments": 3,
+   "num_modes": 4,
+   "num_observations": 15,
+   "num_satellites": 4,
+   "num_targets": 4,
+   "seed": 1,
+   "variant": "time"
+  },
+  {
+   "max_instruments": 3,
+   "num_modes": 4,
+   "num_observations": 15,
+   "num_satellites": 4,
+   "num_targets": 4,
+   "seed": 1,
+   "variant": "simple_time"
+  },
+  {
+   "max_instruments": 3,
+   "num_modes": 4,
+   "num_observations": 15,
+   "num_satellites": 4,
+   "num_targets": 4,
+   "seed": 1,
+   "variant": "time_ipc2004"
+  },
+  {
+   "max_instruments": 3,
+   "num_modes": 4,
+   "num_observations": 15,
+   "num_satellites": 4,
+   "num_targets": 4,
+   "seed": 1,
+   "variant": "complex_time_windows"
+  },
+  {
+   "max_instruments": 3,
+   "num_modes": 4,
+   "num_observations": 15,
+   "num_satellites": 4,
+   "num_targets": 4,
+   "seed": 1,
+   "variant": "time_windows"
+  }
+ ],
+ "temporal/ipc/sokoban": [
+  {
+   "grid": "hex",
+   "height": 8,
+   "num_floor": 20,
+   "num_players": 2,
+   "num_pulls": null,
+   "num_stones": 3,
+   "seed": 5,
+   "width": 10
+  },
+  {
+   "grid": "square",
+   "height": 9,
+   "num_floor": 25,
+   "num_players": 3,
+   "num_pulls": null,
+   "num_stones": 4,
+   "seed": 1,
+   "width": 12
+  },
+  {
+   "grid": "hex",
+   "height": 9,
+   "num_floor": 25,
+   "num_players": 3,
+   "num_pulls": null,
+   "num_stones": 4,
+   "seed": 1,
+   "width": 12
+  }
+ ],
+ "temporal/ipc/storage": [
+  {
+   "level": 3,
+   "num_containers": null,
+   "num_crates": 1,
+   "num_depots": 1,
+   "num_hoists": 1,
+   "num_store_areas": 5,
+   "seed": 2,
+   "variant": "constraints"
+  },
+  {
+   "level": 3,
+   "num_containers": null,
+   "num_crates": 8,
+   "num_depots": 2,
+   "num_hoists": 3,
+   "num_store_areas": 16,
+   "seed": 2,
+   "variant": "time"
+  },
+  {
+   "level": 2,
+   "num_containers": null,
+   "num_crates": 3,
+   "num_depots": 2,
+   "num_hoists": 2,
+   "num_store_areas": 10,
+   "seed": 5,
+   "variant": "constraints"
+  },
+  {
+   "level": 3,
+   "num_containers": null,
+   "num_crates": 8,
+   "num_depots": 2,
+   "num_hoists": 3,
+   "num_store_areas": 16,
+   "seed": 4,
+   "variant": "time"
+  },
+  {
+   "level": 1,
+   "num_containers": null,
+   "num_crates": 7,
+   "num_depots": 4,
+   "num_hoists": 4,
+   "num_store_areas": 20,
+   "seed": 1,
+   "variant": "constraints"
+  },
+  {
+   "level": 2,
+   "num_containers": null,
+   "num_crates": 7,
+   "num_depots": 4,
+   "num_hoists": 4,
+   "num_store_areas": 20,
+   "seed": 2,
+   "variant": "constraints"
+  }
+ ],
+ "temporal/ipc/temporal_machine_shop": [
+  {
+   "num_type1": 2,
+   "num_type2": 3,
+   "num_type3": 5,
+   "seed": 1
+  },
+  {
+   "num_type1": 2,
+   "num_type2": 3,
+   "num_type3": 5,
+   "seed": 7
+  },
+  {
+   "num_type1": 4,
+   "num_type2": 6,
+   "num_type3": 10,
+   "seed": 3
+  }
+ ],
+ "temporal/ipc/tpp": [
+  {
+   "level": 3,
+   "num_depots": 1,
+   "num_goods": 1,
+   "num_markets": 1,
+   "num_trucks": 1,
+   "seed": 2,
+   "variant": "metric_time"
+  },
+  {
+   "level": 3,
+   "num_depots": 1,
+   "num_goods": 1,
+   "num_markets": 1,
+   "num_trucks": 1,
+   "seed": 2,
+   "variant": "constraints"
+  },
+  {
+   "level": 2,
+   "num_depots": 1,
+   "num_goods": 7,
+   "num_markets": 3,
+   "num_trucks": 2,
+   "seed": 5,
+   "variant": "constraints"
+  },
+  {
+   "level": 1,
+   "num_depots": 2,
+   "num_goods": 12,
+   "num_markets": 4,
+   "num_trucks": 3,
+   "seed": 1,
+   "variant": "constraints"
+  },
+  {
+   "level": 2,
+   "num_depots": 2,
+   "num_goods": 12,
+   "num_markets": 4,
+   "num_trucks": 3,
+   "seed": 2,
+   "variant": "constraints"
+  },
+  {
+   "level": 3,
+   "num_depots": 2,
+   "num_goods": 12,
+   "num_markets": 4,
+   "num_trucks": 3,
+   "seed": 3,
+   "variant": "constraints"
+  }
+ ],
+ "temporal/ipc/transport": [
+  {
+   "degree": 3,
+   "kind": "city",
+   "num_hubs": 3,
+   "num_nodes": 5,
+   "num_packages": 4,
+   "num_trucks": 2,
+   "seed": 1
+  },
+  {
+   "degree": 3,
+   "kind": "two-cities",
+   "num_hubs": 3,
+   "num_nodes": 5,
+   "num_packages": 4,
+   "num_trucks": 2,
+   "seed": 1
+  },
+  {
+   "degree": 3,
+   "kind": "hubs",
+   "num_hubs": 3,
+   "num_nodes": 5,
+   "num_packages": 4,
+   "num_trucks": 2,
+   "seed": 1
+  },
+  {
+   "degree": 3,
+   "kind": "hubs",
+   "num_hubs": 4,
+   "num_nodes": 3,
+   "num_packages": 4,
+   "num_trucks": 2,
+   "seed": 5
+  },
+  {
+   "degree": 3,
+   "kind": "city",
+   "num_hubs": 3,
+   "num_nodes": 10,
+   "num_packages": 8,
+   "num_trucks": 3,
+   "seed": 4
+  },
+  {
+   "degree": 3,
+   "kind": "two-cities",
+   "num_hubs": 3,
+   "num_nodes": 10,
+   "num_packages": 8,
+   "num_trucks": 3,
+   "seed": 4
+  }
+ ],
+ "temporal/ipc/trucks": [
+  {
+   "num_areas": 1,
+   "num_locations": 2,
+   "num_packages": 1,
+   "num_trucks": 1,
+   "seed": 2,
+   "variant": "time"
+  },
+  {
+   "num_areas": 1,
+   "num_locations": 2,
+   "num_packages": 1,
+   "num_trucks": 1,
+   "seed": 2,
+   "variant": "constraints"
+  },
+  {
+   "num_areas": 1,
+   "num_locations": 2,
+   "num_packages": 1,
+   "num_trucks": 1,
+   "seed": 2,
+   "variant": "til"
+  },
+  {
+   "num_areas": 2,
+   "num_locations": 3,
+   "num_packages": 3,
+   "num_trucks": 1,
+   "seed": 2,
+   "variant": "time"
+  },
+  {
+   "num_areas": 2,
+   "num_locations": 3,
+   "num_packages": 3,
+   "num_trucks": 1,
+   "seed": 2,
+   "variant": "constraints"
+  },
+  {
+   "num_areas": 2,
+   "num_locations": 3,
+   "num_packages": 3,
+   "num_trucks": 1,
+   "seed": 2,
+   "variant": "til"
+  }
+ ],
+ "temporal/ipc/turn_and_open": [
+  {
+   "num_balls": 5,
+   "num_robots": 2,
+   "num_rooms": 4,
+   "seed": 1
+  },
+  {
+   "num_balls": 4,
+   "num_robots": 2,
+   "num_rooms": 3,
+   "seed": 5
+  },
+  {
+   "num_balls": 10,
+   "num_robots": 2,
+   "num_rooms": 8,
+   "seed": 2
+  },
+  {
+   "num_balls": 60,
+   "num_robots": 5,
+   "num_rooms": 14,
+   "seed": 2
+  }
+ ],
+ "temporal/ipc/umts": [
+  {
+   "num_goals": 1,
+   "seed": 1,
+   "variant": "time"
+  },
+  {
+   "num_goals": 3,
+   "seed": 1,
+   "variant": "time_windows"
+  },
+  {
+   "num_goals": 4,
+   "seed": 1,
+   "variant": "flaw"
+  },
+  {
+   "num_goals": 4,
+   "seed": 1,
+   "variant": "flaw_time_windows"
+  },
+  {
+   "num_goals": 4,
+   "seed": 1,
+   "variant": "time"
+  },
+  {
+   "num_goals": 4,
+   "seed": 1,
+   "variant": "time_windows"
+  }
+ ],
+ "temporal/ipc/woodworking": [
+  {
+   "num_parts": 1,
+   "seed": 7,
+   "task_type": "general"
+  },
+  {
+   "num_parts": 1,
+   "seed": 7,
+   "task_type": "sawing"
+  },
+  {
+   "num_parts": 1,
+   "seed": 7,
+   "task_type": "painting"
+  },
+  {
+   "num_parts": 3,
+   "seed": 7,
+   "task_type": "general"
+  },
+  {
+   "num_parts": 3,
+   "seed": 7,
+   "task_type": "sawing"
+  },
+  {
+   "num_parts": 3,
+   "seed": 7,
+   "task_type": "painting"
+  }
+ ],
+ "temporal/ipc/zenotravel": [
+  {
+   "distance": 1000,
+   "num_cities": 1,
+   "num_people": 1,
+   "num_planes": 1,
+   "seed": 4,
+   "variant": "time"
+  },
+  {
+   "distance": 1000,
+   "num_cities": 4,
+   "num_people": 5,
+   "num_planes": 2,
+   "seed": 1,
+   "variant": "simple_time"
+  },
+  {
+   "distance": 1000,
+   "num_cities": 4,
+   "num_people": 5,
+   "num_planes": 2,
+   "seed": 1,
+   "variant": "time"
+  },
+  {
+   "distance": 1000,
+   "num_cities": 3,
+   "num_people": 5,
+   "num_planes": 2,
+   "seed": 4,
+   "variant": "time"
+  },
+  {
+   "distance": 1000,
+   "num_cities": 5,
+   "num_people": 20,
+   "num_planes": 20,
+   "seed": 0,
+   "variant": "simple_time"
+  },
+  {
+   "distance": 1000,
+   "num_cities": 5,
+   "num_people": 20,
+   "num_planes": 20,
+   "seed": 1,
+   "variant": "simple_time"
+  }
  ]
 }
