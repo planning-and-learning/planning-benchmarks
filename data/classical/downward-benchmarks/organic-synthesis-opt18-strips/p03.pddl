@@ -21,6 +21,7 @@
     h3 - hydrogen
     h50 - hydrogen
     h51 - hydrogen
+    li1 - lithium
     n1 - nitrogen
     o7 - oxygen
 )

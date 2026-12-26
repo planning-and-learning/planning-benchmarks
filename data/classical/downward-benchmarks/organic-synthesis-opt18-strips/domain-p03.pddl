@@ -283,7 +283,7 @@
 )
 
 (:action catalytichydrogenationofalkenes
-    :parameters (?c_3 - carbon ?h_5 - hydrogen ?c_4 - carbon ?h_6 - hydrogen)
+    :parameters (?c_3 - carbon ?h_5 - hydrogen ?c_4 - carbon ?pd_1 - palladium ?h_6 - hydrogen)
     :precondition
     (and
         (not (= ?c_4 ?c_3))
@@ -1222,7 +1222,7 @@
 )
 
 (:action hydrolysisofnitriles
-    :parameters (?h_6 - hydrogen ?o_4 - oxygen ?o_7 - oxygen ?h_5 - hydrogen ?n_1 - nitrogen ?h_8 - hydrogen ?c_2 - carbon ?c_3 - carbon ?h_9 - hydrogen)
+    :parameters (?h_6 - hydrogen ?o_4 - oxygen ?o_7 - oxygen ?h_5 - hydrogen ?n_1 - nitrogen ?h_8 - hydrogen ?c_2 - carbon ?c_3 - carbon ?h_9 - hydrogen ?h_10 - hydrogen)
     :precondition
     (and
         (not (= ?h_5 ?h_6))
@@ -1316,7 +1316,7 @@
 )
 
 (:action iminereductiontoamine
-    :parameters (?al_10 - aluminium ?h_7 - hydrogen ?o_6 - oxygen ?n_1 - nitrogen ?c_2 - carbon ?h_11 - hydrogen ?r1_3 - hc ?r1_4 - hc ?r1_5 - hc ?h_8 - hydrogen ?h_12 - hydrogen ?h_13 - hydrogen ?h_14 - hydrogen)
+    :parameters (?al_10 - aluminium ?h_7 - hydrogen ?o_6 - oxygen ?n_1 - nitrogen ?c_2 - carbon ?h_11 - hydrogen ?r1_3 - hc ?r1_4 - hc ?r1_5 - hc ?h_8 - hydrogen ?h_12 - hydrogen ?h_13 - hydrogen ?h_14 - hydrogen ?li_9 - lithium)
     :precondition
     (and
         (not (= ?h_7 ?h_11))

@@ -12,6 +12,7 @@
 (define (problem PROBLEM_X)
 
 (:domain airport)
+
 (:objects
 
       ;; the airplanes (1)
@@ -39,7 +40,9 @@
       seg_twe4_0_50
       seg_rwte1_0_10
       seg_twe3_0_50
-      seg_twe2_0_50 - segment
+      seg_twe2_0_50
+      seg_rwte2_0_10
+      seg_rwtw2_0_10 - segment
 )
 
 (:init

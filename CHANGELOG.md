@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Objects that an old version of Loki rejected as unused, because neither the initial state nor the
+  goal names them, are back in 23 classical tasks: actions, conditions and effects can still use
+  them. The files are again those of
+  [aibasel/downward-benchmarks](https://github.com/aibasel/downward-benchmarks):
+  - `citycar-opt14-adl/p2-2-2-1-2` (its four roads) and `caldera-opt18-adl/p01` (20 objects and 21
+    facts) were unsolvable without them;
+  - `organic-synthesis-opt18-strips/p03` (`li1`), whose `domain-p03.pddl` also has its unused action
+    parameters back: they require an object of their type, e.g. a palladium atom;
+  - 19 tasks of `airport-adl` (two segments each), and `classical/tests/airport`.
 - pypddl 1.17 (was 1.15): all data passes its strict mode unchanged and the requirements metadata is
   unchanged; the tests and `extract_requirements` use its getters without the `get_` prefix.
 - Generators for the temporal IPC 2002-2014 domains in `generators/temporal/ipc/` (28 packages:

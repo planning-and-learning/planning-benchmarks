@@ -4,13 +4,17 @@
 (define (problem p2_hosts_trial_15)
 (:domain caldera)
 (:objects
+    num__21 num__20 num__28 num__27 - num
     id_ttimedelta id_batimedelta - observedtimedelta
     id_zhost id_shost - observedhost
     id_ddomaincredential id_hdomaincredential id_pdomaincredential id_ldomaincredential - observeddomaincredential
-    str__alpha str__bd str__w str__patricia str__mary str__e str__i str__bh str__q str__m str__james str__john - string
+    str__bf str__alpha str__bd str__j str__r str__w str__f str__y str__patricia str__mary str__e str__i str__b str__bh str__q str__m str__n str__be str__james str__john str__x - string
+    id_bkshare id_blshare - observedshare
     id_adomain - observeddomain
-    id_bgrat id_birat - observedrat
+    id_bgrat id_bjrat id_birat - observedrat
+    id_bmfile id_bnfile - observedfile
     id_gdomainuser id_cdomainuser id_kdomainuser id_odomainuser - observeddomainuser
+    id_boschtask id_bpschtask - observedschtask
 )
 (:init
     (knows id_bgrat)
@@ -30,6 +34,11 @@
     (prop_cred id_gdomainuser id_hdomaincredential)
     (prop_cred id_kdomainuser id_ldomaincredential)
     (prop_cred id_odomainuser id_pdomaincredential)
+    (PROP_DC id_shost no)
+    (PROP_DC id_zhost no)
+    (PROP_DNS_DOMAIN id_adomain str__b)
+    (PROP_DNS_DOMAIN_NAME id_shost str__y)
+    (PROP_DNS_DOMAIN_NAME id_zhost str__bf)
     (PROP_DOMAIN id_cdomainuser id_adomain)
     (PROP_DOMAIN id_ddomaincredential id_adomain)
     (PROP_DOMAIN id_gdomainuser id_adomain)
@@ -47,10 +56,26 @@
     (prop_host id_batimedelta id_zhost)
     (prop_host id_bgrat id_shost)
     (prop_host id_ttimedelta id_shost)
+    (PROP_HOSTNAME id_shost str__x)
+    (PROP_HOSTNAME id_zhost str__be)
+    (PROP_IS_GROUP id_cdomainuser no)
+    (PROP_IS_GROUP id_gdomainuser no)
+    (PROP_IS_GROUP id_kdomainuser no)
+    (PROP_IS_GROUP id_odomainuser no)
+    (PROP_MICROSECONDS id_batimedelta num__28)
+    (PROP_MICROSECONDS id_ttimedelta num__21)
     (PROP_PASSWORD id_ddomaincredential str__e)
     (PROP_PASSWORD id_hdomaincredential str__i)
     (PROP_PASSWORD id_ldomaincredential str__m)
     (PROP_PASSWORD id_pdomaincredential str__q)
+    (PROP_SECONDS id_batimedelta num__27)
+    (PROP_SECONDS id_ttimedelta num__20)
+    (PROP_SID id_cdomainuser str__f)
+    (PROP_SID id_gdomainuser str__j)
+    (PROP_SID id_kdomainuser str__n)
+    (PROP_SID id_odomainuser str__r)
+    (PROP_TIMEDELTA id_shost id_ttimedelta)
+    (PROP_TIMEDELTA id_zhost id_batimedelta)
     (PROP_USER id_ddomaincredential id_cdomainuser)
     (PROP_USER id_hdomaincredential id_gdomainuser)
     (PROP_USER id_ldomaincredential id_kdomainuser)

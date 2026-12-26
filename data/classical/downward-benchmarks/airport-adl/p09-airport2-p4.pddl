@@ -12,6 +12,7 @@
 (define (problem PROBLEM_X)
 
 (:domain airport)
+
 (:objects
 
       ;; the airplanes (4)
@@ -28,10 +29,12 @@
       south - direction
 
       ;; the segments (40)
+      seg_09Thresh_0_100
       seg_09Help_0_100
       seg_09_0_150
       seg_A_09_0_100
       seg_Rwy_0_1300
+      seg_27Thresh_0_100
       seg_27Help_0_100
       seg_27_0_150
       seg_B_27_0_100

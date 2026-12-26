@@ -5,6 +5,7 @@ junction0-0 junction0-1
 junction1-0 junction1-1 - junction
 car0 car1 - car
 garage0 - garage
+road0 road1 road2 road3 - road
 )
 (:init
 (same_line junction0-0 junction0-1)
